@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "item": "Keyboard",
+      "price": 400,
+      "amount": 1
+    },
+    {
+      "item": "Display",
+      "price": 250,
+      "amount": 1
+    }
+  ]
+}
