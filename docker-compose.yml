@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  api:
+    build: 
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT:-3000}:3000"
+    environment:
+      - AWS_REGION=us-west-1
+      - AWS_ENDPOINT_URL=http://ministack:4566
+      - TOPIC_ARN=${TOPIC_ARN}
+      - AWS_ACCESS_KEY=test
+      - AWS_SECRET_KEY=test
+    depends_on:
+      - ministack
+
+  ministack:
+    image: ministackorg/ministack
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
