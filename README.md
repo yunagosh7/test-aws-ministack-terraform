@@ -80,7 +80,7 @@ aws --endpoint-url=http://localhost:4566 sqs receive-message \
 
 ## Documentación
 
-Diagramas y notas en [docs/](docs/README.md). Permisos IAM: [docs/iam.md](docs/iam.md).
+Diagramas y notas en [docs/](docs/README.md). Permisos IAM: [docs/mermaid/iam.md](docs/mermaid/iam.md).
 
 ## Estructura
 
